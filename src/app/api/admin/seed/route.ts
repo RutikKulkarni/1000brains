@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
+import { auth } from "@/lib/auth";
 import Trait from "@/models/Trait";
 import NavigationItem from "@/models/NavigationItem";
 import Film from "@/models/Film";
@@ -65,6 +66,11 @@ const DEFAULT_TALKS = [
 
 export async function GET() {
   try {
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     await connectDB();
 
     let navCount = await NavigationItem.countDocuments();

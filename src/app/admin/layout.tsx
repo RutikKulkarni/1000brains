@@ -148,7 +148,7 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (!session) return null;
+  if (!session?.user) return null;
 
   return (
     <div className="min-h-screen bg-[var(--background)]">

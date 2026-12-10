@@ -27,7 +27,13 @@ export default function AdminLoginPage() {
       if (result?.error) {
         setError("Invalid email or password");
       } else {
-        router.push("/admin");
+        // Only follow same-site admin paths, to avoid an open redirect.
+        const callbackUrl = new URLSearchParams(window.location.search).get("callbackUrl");
+        const target =
+          callbackUrl && callbackUrl.startsWith("/admin") && !callbackUrl.startsWith("//")
+            ? callbackUrl
+            : "/admin";
+        router.push(target);
         router.refresh();
       }
     } catch {
