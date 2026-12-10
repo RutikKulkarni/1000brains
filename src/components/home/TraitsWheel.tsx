@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TRAITS, type ITrait } from "@/types";
 import * as LucideIcons from "lucide-react";
@@ -27,38 +27,17 @@ function getStaticTraitUrl(name: string): string {
   return "/";
 }
 
-export default function TraitsWheel() {
+const FALLBACK_TRAITS: ITrait[] = TRAITS.map((t) => ({
+  ...t,
+  targetUrl: getStaticTraitUrl(t.name),
+}));
+
+export default function TraitsWheel({ traits }: { traits: ITrait[] }) {
   const router = useRouter();
-  const [traitsList, setTraitsList] = useState<ITrait[]>([]);
   const [selectedTrait, setSelectedTrait] = useState<ITrait | null>(null);
   const [ref, isVisible] = useIntersectionObserver<HTMLDivElement>({
     threshold: 0.1,
   });
-
-  useEffect(() => {
-    fetch("/api/traits")
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data) => {
-        if (data && data.length > 0) {
-          setTraitsList(data);
-        } else {
-          setTraitsList(
-            TRAITS.map((t) => ({
-              ...t,
-              targetUrl: getStaticTraitUrl(t.name),
-            }))
-          );
-        }
-      })
-      .catch(() =>
-        setTraitsList(
-          TRAITS.map((t) => ({
-            ...t,
-            targetUrl: getStaticTraitUrl(t.name),
-          }))
-        )
-      );
-  }, []);
 
   // Map icon names to Lucide Icon components
   const IconMap: { [key: string]: React.ComponentType<any> } = {
@@ -74,7 +53,7 @@ export default function TraitsWheel() {
     Brush: LucideIcons.Brush,
   };
 
-  const activeTraits = traitsList.length > 0 ? traitsList : TRAITS;
+  const activeTraits = traits.length > 0 ? traits : FALLBACK_TRAITS;
 
   return (
     <section className="py-24 px-6 relative overflow-hidden" ref={ref}>

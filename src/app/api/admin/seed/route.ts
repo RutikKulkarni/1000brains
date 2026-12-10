@@ -9,6 +9,7 @@ import Course from "@/models/Course";
 import Research from "@/models/Research";
 import Testimonial from "@/models/Testimonial";
 import Talk from "@/models/Talk";
+import { revalidateSite } from "@/lib/revalidate";
 
 const DEFAULT_NAV = [
   { label: "Home", href: "/", order: 0, active: true },
@@ -131,6 +132,7 @@ export async function GET() {
       seededTalks = true;
     }
 
+    revalidateSite();
     return NextResponse.json({
       message: "Seeding complete!",
       status: {

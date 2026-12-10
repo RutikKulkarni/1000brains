@@ -1,6 +1,3 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Brain, Mail, Heart } from "lucide-react";
 import { NAV_ITEMS, PORTFOLIO_HEADS, type INavigationItem } from "@/types";
@@ -73,31 +70,14 @@ interface DBSettings {
   };
 }
 
-export default function Footer() {
-  const [navigationList, setNavigationList] = useState<INavigationItem[]>([]);
-  const [settings, setSettings] = useState<DBSettings | null>(null);
+export default function Footer({
+  navigation: navigationList,
+  settings,
+}: {
+  navigation: INavigationItem[];
+  settings: DBSettings | null;
+}) {
 
-  useEffect(() => {
-    fetch("/api/navigation")
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data) => {
-        if (data && data.length > 0) {
-          setNavigationList(data.filter((item: INavigationItem) => item.active !== false));
-        } else {
-          setNavigationList(NAV_ITEMS.map((n, i) => ({ label: n.label, href: n.href, order: i, active: true })));
-        }
-      })
-      .catch(() =>
-        setNavigationList(NAV_ITEMS.map((n, i) => ({ label: n.label, href: n.href, order: i, active: true })))
-      );
-
-    fetch("/api/settings")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data && !data.error) setSettings(data);
-      })
-      .catch(console.error);
-  }, []);
 
   const logoText = settings?.logoText || "1000brains";
   const spaceIdx = logoText.indexOf(" ");

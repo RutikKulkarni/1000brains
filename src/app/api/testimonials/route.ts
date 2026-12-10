@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Testimonial from "@/models/Testimonial";
 import { auth } from "@/lib/auth";
+import { revalidateSite } from "@/lib/revalidate";
 
 export async function GET() {
   try {
@@ -20,6 +21,7 @@ export async function POST(request: NextRequest) {
     await connectDB();
     const body = await request.json();
     const testimonial = await Testimonial.create(body);
+    revalidateSite();
     return NextResponse.json(testimonial, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: "Failed to create testimonial" }, { status: 500 });

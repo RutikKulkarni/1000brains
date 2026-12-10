@@ -14,36 +14,19 @@ interface DBSettings {
   heroSubtitle?: string;
 }
 
-export default function HeroSection() {
+export default function HeroSection({
+  traits,
+  settings,
+}: {
+  traits: DBTrait[];
+  settings: DBSettings | null;
+}) {
   const [typedText, setTypedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(150);
-  const [traitsList, setTraitsList] = useState<DBTrait[]>([]);
-  const [settings, setSettings] = useState<DBSettings | null>(null);
 
-  // Fetch dynamic traits & settings
-  useEffect(() => {
-    fetch("/api/traits")
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data) => {
-        if (data && data.length > 0) {
-          setTraitsList(data);
-        } else {
-          setTraitsList(TRAITS);
-        }
-      })
-      .catch(() => setTraitsList(TRAITS));
-
-    fetch("/api/settings")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data && !data.error) setSettings(data);
-      })
-      .catch(console.error);
-  }, []);
-
-  const activeTraits = traitsList.length > 0 ? traitsList : TRAITS;
+  const activeTraits = traits.length > 0 ? traits : TRAITS;
   const activeTraitIndex = loopNum % activeTraits.length;
 
   useEffect(() => {

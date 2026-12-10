@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Film from "@/models/Film";
 import { auth } from "@/lib/auth";
+import { revalidateSite } from "@/lib/revalidate";
 
 // GET /api/films/[id] — Get single film
 export async function GET(
@@ -39,6 +40,7 @@ export async function PUT(
     if (!film) {
       return NextResponse.json({ error: "Film not found" }, { status: 404 });
     }
+    revalidateSite();
     return NextResponse.json(film);
   } catch (error) {
     return NextResponse.json({ error: "Failed to update film" }, { status: 500 });
@@ -62,6 +64,7 @@ export async function DELETE(
     if (!film) {
       return NextResponse.json({ error: "Film not found" }, { status: 404 });
     }
+    revalidateSite();
     return NextResponse.json({ message: "Film deleted" });
   } catch (error) {
     return NextResponse.json({ error: "Failed to delete film" }, { status: 500 });

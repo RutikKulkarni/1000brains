@@ -13,14 +13,18 @@ interface DBSettings {
   logoText?: string;
 }
 
-export default function Navbar() {
+export default function Navbar({
+  navigation: navigationList,
+  settings,
+}: {
+  navigation: INavigationItem[];
+  settings: DBSettings | null;
+}) {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [navigationList, setNavigationList] = useState<INavigationItem[]>([]);
-  const [settings, setSettings] = useState<DBSettings | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -32,28 +36,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Fetch navigation & settings
-  useEffect(() => {
-    fetch("/api/navigation")
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data) => {
-        if (data && data.length > 0) {
-          setNavigationList(data.filter((item: INavigationItem) => item.active !== false));
-        } else {
-          setNavigationList(NAV_ITEMS.map((n, i) => ({ label: n.label, href: n.href, order: i, active: true })));
-        }
-      })
-      .catch(() =>
-        setNavigationList(NAV_ITEMS.map((n, i) => ({ label: n.label, href: n.href, order: i, active: true })))
-      );
-
-    fetch("/api/settings")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data && !data.error) setSettings(data);
-      })
-      .catch(console.error);
-  }, []);
 
   // Close mobile menu on route change
   useEffect(() => {

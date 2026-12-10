@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { useAnimatedCounter } from "@/hooks/useAnimatedCounter";
@@ -55,28 +54,26 @@ function StatCard({
   );
 }
 
-export default function ImpactCounter() {
+interface Stats {
+  learners: number;
+  blogVisits: number;
+  yearsExperience: number;
+  phdScholars: number;
+}
+
+const DEFAULT_STATS: Stats = {
+  learners: 100000,
+  blogVisits: 176181,
+  yearsExperience: 25,
+  phdScholars: 3,
+};
+
+export default function ImpactCounter({ stats: statsProp }: { stats?: Stats | null }) {
   const [ref, isVisible] = useIntersectionObserver<HTMLDivElement>({
     threshold: 0.2,
   });
 
-  const [statsData, setStatsData] = useState({
-    learners: 100000,
-    blogVisits: 176181,
-    yearsExperience: 25,
-    phdScholars: 3
-  });
-
-  useEffect(() => {
-    fetch("/api/settings")
-      .then((r) => r.json())
-      .then((data) => {
-        if (data && !data.error && data.stats) {
-          setStatsData(data.stats);
-        }
-      })
-      .catch((err) => console.error("Error fetching settings", err));
-  }, []);
+  const statsData = statsProp ?? DEFAULT_STATS;
 
   const stats = [
     {
