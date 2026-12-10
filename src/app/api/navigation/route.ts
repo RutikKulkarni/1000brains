@@ -9,7 +9,7 @@ export async function GET() {
     await connectDB();
     const navItems = await NavigationItem.find().sort({ order: 1 });
     return NextResponse.json(navItems);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch navigation items" }, { status: 500 });
   }
 }
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     const navItem = await NavigationItem.create(body);
     revalidateSite();
     return NextResponse.json(navItem, { status: 201 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to create navigation item" }, { status: 500 });
   }
 }

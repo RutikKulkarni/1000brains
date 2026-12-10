@@ -1,4 +1,4 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import { Schema, model, models } from "mongoose";
 import type { ISiteSettings } from "@/types";
 
 const SiteSettingsSchema = new Schema<ISiteSettings>(

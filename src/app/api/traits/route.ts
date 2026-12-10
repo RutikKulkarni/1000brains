@@ -9,7 +9,7 @@ export async function GET() {
     await connectDB();
     const traits = await Trait.find().sort({ order: 1 });
     return NextResponse.json(traits);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch traits" }, { status: 500 });
   }
 }
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     const trait = await Trait.create(body);
     revalidateSite();
     return NextResponse.json(trait, { status: 201 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to create trait" }, { status: 500 });
   }
 }

@@ -1,4 +1,4 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import { Schema, model, models } from "mongoose";
 import type { IResearch } from "@/types";
 
 const ResearchSchema = new Schema<IResearch>(

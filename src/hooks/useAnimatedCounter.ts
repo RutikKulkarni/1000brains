@@ -22,10 +22,7 @@ export function useAnimatedCounter({
   const [count, setCount] = useState(start);
 
   useEffect(() => {
-    if (!enabled) {
-      setCount(start);
-      return;
-    }
+    if (!enabled) return;
 
     let startTime: number | null = null;
     let animationFrame: number;
@@ -48,5 +45,6 @@ export function useAnimatedCounter({
     return () => cancelAnimationFrame(animationFrame);
   }, [end, duration, start, enabled]);
 
-  return count;
+  // Until enabled, show the starting value (derived, not reset via setState).
+  return enabled ? count : start;
 }

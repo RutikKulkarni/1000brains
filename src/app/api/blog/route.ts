@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
       totalPages: parseInt(totalPages),
       page: parseInt(page),
     });
-  } catch (error) {
+  } catch {
     // Return empty array gracefully if WordPress is unreachable
     return NextResponse.json({ posts: [], totalPages: 0, page: 1 });
   }

@@ -223,3 +223,16 @@ export const NAV_ITEMS: INavItem[] = [
   { label: "Interdisciplinary", href: "/interdisciplinary" },
   { label: "About", href: "/about" },
 ];
+
+// ---------- Serialized documents ----------
+/**
+ * A document as server components hand it to client components: passed
+ * through JSON, so Date fields arrive as ISO strings.
+ */
+export type Serialized<T> = {
+  [K in keyof T]: T[K] extends Date
+    ? string
+    : T[K] extends Date | undefined
+      ? string | undefined
+      : T[K];
+};

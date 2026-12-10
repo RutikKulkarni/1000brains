@@ -38,7 +38,6 @@ export default function AdminResearchPage() {
   });
 
   const fetchItems = () => {
-    setLoading(true);
     fetch("/api/research")
       .then((r) => (r.ok ? r.json() : []))
       .then(setItems)

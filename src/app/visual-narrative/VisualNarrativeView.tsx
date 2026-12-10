@@ -1,20 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import type { IFilm, IProject } from "@/types";
+import type { IFilm, IProject, Serialized } from "@/types";
 import { motion, AnimatePresence } from "framer-motion";
-import SectionHeader from "@/components/sections/SectionHeader";
-import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import {
   Film,
   Box,
   Brush,
   Play,
   Award,
-  ExternalLink,
   X,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 function getYouTubeEmbedUrl(url?: string): string | null {
   if (!url) return null;
@@ -24,8 +19,32 @@ function getYouTubeEmbedUrl(url?: string): string | null {
     ? `https://www.youtube.com/embed/${match[2]}`
     : null;
 }
-// Static demo data — will be replaced by MongoDB data
-const films = [
+// Items come from the database (`_id`) or the built-in demo lists (`id`).
+type FilmItem = {
+  _id?: string;
+  id?: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  year: number;
+  awards: string[];
+  description: string;
+  thumbnail?: string;
+  videoUrl?: string;
+};
+
+type ProjectItem = {
+  _id?: string;
+  id?: string;
+  title: string;
+  description: string;
+  category?: string;
+  tools?: string[];
+  images?: string[];
+};
+
+// Demo content, shown when the database has none
+const films: FilmItem[] = [
   {
     id: "1",
     title: "The Quest",
@@ -61,7 +80,7 @@ const films = [
   },
 ];
 
-const projects3D = [
+const projects3D: ProjectItem[] = [
   {
     id: "1",
     title: "Architectural Visualization",
@@ -85,7 +104,7 @@ const projects3D = [
   },
 ];
 
-const calligraphyWorks = [
+const calligraphyWorks: ProjectItem[] = [
   { id: "1", title: "Devanagari Script Series", description: "Traditional Indian calligraphy exploring form and rhythm." },
   { id: "2", title: "Modern Lettering", description: "Contemporary hand-lettering with a digital twist." },
   { id: "3", title: "Typography Experiments", description: "Experimental letterforms blending tradition with innovation." },
@@ -104,14 +123,13 @@ export default function VisualNarrativeView({
   films: dbFilms,
   projects: dbProjects,
 }: {
-  films: IFilm[];
-  projects: IProject[];
+  films: Serialized<IFilm>[];
+  projects: Serialized<IProject>[];
 }) {
   const [activeTab, setActiveTab] = useState<TabId>("films");
   const [selectedFilm, setSelectedFilm] = useState<string | null>(null);
-  const [ref, isVisible] = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 });
-  const filmsList: any[] = dbFilms.length > 0 ? dbFilms : films;
-  const projectsList: any[] = dbProjects;
+  const filmsList: FilmItem[] = dbFilms.length > 0 ? dbFilms : films;
+  const projectsList: ProjectItem[] = dbProjects;
 
   const displayFilms = filmsList;
   const filtered3D = projectsList.filter((p) => p.category === "3d-visualization");
@@ -169,7 +187,7 @@ export default function VisualNarrativeView({
         </section>
 
         {/* Content */}
-        <div className="py-16 px-6" ref={ref}>
+        <div className="py-16 px-6">
           <div className="section-container">
             <AnimatePresence mode="wait">
               {/* Films */}
@@ -189,7 +207,7 @@ export default function VisualNarrativeView({
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.1 }}
                         className="glass-card overflow-hidden group cursor-pointer"
-                        onClick={() => setSelectedFilm(film.id || film._id)}
+                        onClick={() => setSelectedFilm(film.id || film._id || null)}
                       >
                         {/* Thumbnail placeholder */}
                         <div className="relative aspect-video bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
@@ -264,7 +282,7 @@ export default function VisualNarrativeView({
                             dangerouslySetInnerHTML={{ __html: project.description }}
                           />
                           <div className="flex flex-wrap gap-1.5">
-                            {project.tools.map((tool: string) => (
+                            {(project.tools ?? []).map((tool) => (
                               <span
                                 key={tool}
                                 className="text-xs px-2.5 py-1 rounded-full bg-primary/8 text-primary font-body"

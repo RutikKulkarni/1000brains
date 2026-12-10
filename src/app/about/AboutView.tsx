@@ -52,7 +52,7 @@ export default function AboutView({ settings }: { settings: ISiteSettings | null
   const [refScholars, isScholarsVisible] = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 });
   const [refContact, isContactVisible] = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 });
 
-  const scholarsList: any[] =
+  const scholarsList =
     settings?.phdScholars && settings.phdScholars.length > 0 ? settings.phdScholars : phdScholars;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -89,7 +89,7 @@ export default function AboutView({ settings }: { settings: ISiteSettings | null
   try {
     const parsed = new URL(blogUrl);
     blogLabel = parsed.hostname;
-  } catch (e) {}
+  } catch {}
 
   return (
     <>

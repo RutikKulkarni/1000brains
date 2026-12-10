@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -8,6 +8,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon, Brain } from "lucide-react";
 import { NAV_ITEMS, type INavigationItem } from "@/types";
 import { cn } from "@/lib/utils";
+
+// useSyncExternalStore needs a subscribe function; "mounted" never changes.
+const subscribeNoop = () => () => {};
 
 interface DBSettings {
   logoText?: string;
@@ -24,11 +27,12 @@ export default function Navbar({
   const { theme, setTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // False during SSR and hydration, true on the client afterwards.
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -37,33 +41,34 @@ export default function Navbar({
   }, []);
 
 
-  // Close mobile menu on route change
-  useEffect(() => {
+  // Close mobile menu on route change (adjusting state during render,
+  // rather than in an effect, avoids an extra render pass).
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
     setIsMobileOpen(false);
-  }, [pathname]);
+  }
 
   // Typewriter effect for theme toggle label
   const targetLabel = theme === "dark" ? "Day" : "Night";
-  const [typedThemeLabel, setTypedThemeLabel] = useState("");
+  const [typed, setTyped] = useState({ label: "", count: 0 });
 
   useEffect(() => {
     if (!mounted) return;
-    let currentText = "";
     let i = 0;
-    setTypedThemeLabel("");
 
     const interval = setInterval(() => {
-      if (i < targetLabel.length) {
-        currentText += targetLabel[i];
-        setTypedThemeLabel(currentText);
-        i++;
-      } else {
-        clearInterval(interval);
-      }
+      i++;
+      setTyped({ label: targetLabel, count: i });
+      if (i >= targetLabel.length) clearInterval(interval);
     }, 100);
 
     return () => clearInterval(interval);
-  }, [theme, mounted, targetLabel]);
+  }, [mounted, targetLabel]);
+
+  // A new label starts empty until the interval types it out.
+  const typedThemeLabel =
+    typed.label === targetLabel ? targetLabel.slice(0, typed.count) : "";
 
   // Calculate dynamic logo prefix and suffix for highlighting
   const logoText = settings?.logoText || "1000brains";

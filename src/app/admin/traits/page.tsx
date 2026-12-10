@@ -28,7 +28,6 @@ export default function AdminTraitsPage() {
   });
 
   const fetchItems = () => {
-    setLoading(true);
     fetch("/api/traits")
       .then((r) => (r.ok ? r.json() : []))
       .then((data) => {

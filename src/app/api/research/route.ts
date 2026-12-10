@@ -9,7 +9,7 @@ export async function GET() {
     await connectDB();
     const papers = await Research.find().sort({ year: -1, createdAt: -1 });
     return NextResponse.json(papers);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch research" }, { status: 500 });
   }
 }
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     const paper = await Research.create(body);
     revalidateSite();
     return NextResponse.json(paper, { status: 201 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to create research" }, { status: 500 });
   }
 }

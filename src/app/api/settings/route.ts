@@ -15,7 +15,7 @@ export async function GET() {
       settings = DEFAULT_SETTINGS;
     }
     return NextResponse.json(settings);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch settings" }, { status: 500 });
   }
 }
@@ -35,7 +35,7 @@ export async function PUT(request: NextRequest) {
     );
     revalidateSite();
     return NextResponse.json(settings);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to update settings" }, { status: 500 });
   }
 }

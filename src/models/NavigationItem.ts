@@ -1,4 +1,4 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import { Schema, model, models } from "mongoose";
 import type { INavigationItem } from "@/types";
 
 const NavigationItemSchema = new Schema<INavigationItem>(

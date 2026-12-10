@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Plus, Edit2, Trash2, Mic, Search, Calendar, MapPin, X } from "lucide-react";
+import { Plus, Edit2, Trash2, Mic, Search,MapPin, X } from "lucide-react";
 import RichTextArea from "@/components/admin/RichTextArea";
 
 interface TalkItem {
@@ -39,7 +39,6 @@ export default function AdminTalksPage() {
   });
 
   const fetchItems = () => {
-    setLoading(true);
     fetch("/api/talks")
       .then((r) => (r.ok ? r.json() : []))
       .then(setItems)

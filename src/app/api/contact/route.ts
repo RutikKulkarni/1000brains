@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
       { message: "Message sent successfully", id: contact._id },
       { status: 201 }
     );
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to send message" },
       { status: 500 }

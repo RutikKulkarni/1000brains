@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Settings, Save, CheckCircle } from "lucide-react";
+import {Save, CheckCircle } from "lucide-react";
 import RichTextArea from "@/components/admin/RichTextArea";
 
 interface SiteSettingsForm {
@@ -57,17 +57,17 @@ export default function AdminSettingsPage() {
       .then((r) => r.json())
       .then((data) => {
         if (data && !data.error) {
-          setForm({
+          setForm((prev) => ({
             bio: data.bio || "",
             tagline: data.tagline || "",
             profileImage: data.profileImage || "",
             heroTitle: data.heroTitle || "Sameer Sahasrabudhe",
             heroSubtitle: data.heroSubtitle || "Professor of Practice, IIT Gandhinagar",
             logoText: data.logoText || "1000brains",
-            stats: data.stats || form.stats,
-            socialLinks: { ...form.socialLinks, ...data.socialLinks },
+            stats: data.stats || prev.stats,
+            socialLinks: { ...prev.socialLinks, ...data.socialLinks },
             cvUrl: data.cvUrl || "",
-          });
+          }));
         }
       })
       .finally(() => setLoading(false));

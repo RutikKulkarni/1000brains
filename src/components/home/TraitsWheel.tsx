@@ -40,7 +40,7 @@ export default function TraitsWheel({ traits }: { traits: ITrait[] }) {
   });
 
   // Map icon names to Lucide Icon components
-  const IconMap: { [key: string]: React.ComponentType<any> } = {
+  const IconMap: { [key: string]: LucideIcons.LucideIcon } = {
     Palette: LucideIcons.Palette,
     Film: LucideIcons.Film,
     Box: LucideIcons.Box,
@@ -82,7 +82,7 @@ export default function TraitsWheel({ traits }: { traits: ITrait[] }) {
             const indexDisplay = String((trait.id !== undefined && trait.id !== null) ? trait.id : i + 1).padStart(2, "0");
             return (
               <motion.div
-                key={(trait as any)._id || trait.id || i}
+                key={trait._id || trait.id || i}
                 initial={{ opacity: 0, y: 30 }}
                 animate={isVisible ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: i * 0.05 }}

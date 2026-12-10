@@ -1,14 +1,12 @@
 "use client";
 
-import type { ICourse, ITestimonial } from "@/types";
+import type { ICourse, ITestimonial, Serialized } from "@/types";
 import type { BlogPostSummary } from "@/lib/data";
 import { motion } from "framer-motion";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { useAnimatedCounter } from "@/hooks/useAnimatedCounter";
 import { formatNumber } from "@/lib/utils";
 import {
-  Globe,
-  BookOpen,
   Users,
   ExternalLink,
   Star,
@@ -17,8 +15,39 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+// Items come from the database (`_id`) or the built-in demo lists (`id`).
+type CourseItem = {
+  _id?: string;
+  id?: string;
+  title: string;
+  platform: string;
+  enrollments: number;
+  description: string;
+  url: string;
+  thumbnail?: string;
+};
+
+type TestimonialItem = {
+  _id?: string;
+  id?: string;
+  name: string;
+  role: string;
+  content: string;
+  rating?: number;
+  courseName?: string;
+  avatar?: string;
+};
+
+type BlogItem = {
+  id: number;
+  title: string;
+  excerpt: string;
+  date: string;
+  url?: string;
+};
+
 // Demo MOOCs data
-const courses = [
+const courses: CourseItem[] = [
   {
     id: "1",
     title: "3D Visualization and Animation",
@@ -64,7 +93,7 @@ const platformColors: Record<string, string> = {
   edX: "bg-red-500/10 text-red-600 dark:text-red-400",
 };
 
-const testimonials = [
+const testimonials: TestimonialItem[] = [
   {
     id: "1",
     name: "Priya Sharma",
@@ -104,7 +133,7 @@ const testimonials = [
 ];
 
 // Blog post placeholders (would come from WordPress API)
-const blogPosts = [
+const blogPosts: BlogItem[] = [
   {
     id: 1,
     title: "The Future of EdTech in India",
@@ -150,8 +179,8 @@ export default function GlobalClassroomView({
   testimonials: dbTestimonials,
   blogPosts: dbBlogPosts,
 }: {
-  courses: ICourse[];
-  testimonials: ITestimonial[];
+  courses: Serialized<ICourse>[];
+  testimonials: Serialized<ITestimonial>[];
   blogPosts: BlogPostSummary[];
 }) {
   const [refCourses, isCoursesVisible] = useIntersectionObserver<HTMLDivElement>({
@@ -166,9 +195,9 @@ export default function GlobalClassroomView({
     threshold: 0.3,
   });
 
-  const coursesList: any[] = dbCourses.length > 0 ? dbCourses : courses;
-  const testimonialsList: any[] = dbTestimonials.length > 0 ? dbTestimonials : testimonials;
-  const blogList: any[] = dbBlogPosts.length > 0 ? dbBlogPosts : blogPosts;
+  const coursesList: CourseItem[] = dbCourses.length > 0 ? dbCourses : courses;
+  const testimonialsList: TestimonialItem[] = dbTestimonials.length > 0 ? dbTestimonials : testimonials;
+  const blogList: BlogItem[] = dbBlogPosts.length > 0 ? dbBlogPosts : blogPosts;
 
   return (
     <>
@@ -317,7 +346,7 @@ export default function GlobalClassroomView({
                         <Star
                           key={j}
                           className={`w-3.5 h-3.5 ${
-                            j < testimonial.rating
+                            j < (testimonial.rating ?? 0)
                               ? "text-amber-400 fill-amber-400"
                               : "text-muted/20"
                           }`}
@@ -350,7 +379,7 @@ export default function GlobalClassroomView({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {blogList.map((post, i) => (
                 <a
-                  key={post.id || post._id}
+                  key={post.id}
                   href={post.url}
                   target="_blank"
                   rel="noopener noreferrer"

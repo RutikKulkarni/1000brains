@@ -10,7 +10,7 @@ export async function GET() {
     await connectDB();
     const films = await Film.find().sort({ order: 1, createdAt: -1 });
     return NextResponse.json(films);
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to fetch films" },
       { status: 500 }
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     const film = await Film.create(body);
     revalidateSite();
     return NextResponse.json(film, { status: 201 });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to create film" },
       { status: 500 }

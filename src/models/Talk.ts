@@ -1,4 +1,4 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import { Schema, model, models } from "mongoose";
 import type { ITalk } from "@/types";
 
 const TalkSchema = new Schema<ITalk>(

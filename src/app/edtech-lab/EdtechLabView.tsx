@@ -1,16 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import type { IResearch } from "@/types";
-import { motion, AnimatePresence } from "framer-motion";
+import type { IResearch, Serialized } from "@/types";
+import { motion } from "framer-motion";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import {
-  FlaskConical,
-  BookOpen,
   Users,
-  FileText,
-  ExternalLink,
-  ArrowRight,
   Lightbulb,
   RefreshCw,
   MessageSquare,
@@ -48,7 +43,23 @@ const lcmSteps = [
   },
 ];
 
-const researchPapers = [
+/** A research paper from the database (`_id`) or the built-in demo list (`id`). */
+type ResearchItem = {
+  _id?: string;
+  id?: string;
+  title: string;
+  authors: string[];
+  journal: string;
+  year: number;
+  tags: string[];
+  status: string;
+  abstract?: string;
+  doi?: string;
+  pdfUrl?: string;
+  fundingSource?: string;
+};
+
+const researchPapers: ResearchItem[] = [
   {
     id: "1",
     title: "Augmented Podcasts as a Pedagogical Tool for Enhanced Learning in MOOCs",
@@ -81,11 +92,11 @@ const researchPapers = [
   },
 ];
 
-export default function EdtechLabView({ research }: { research: IResearch[] }) {
+export default function EdtechLabView({ research }: { research: Serialized<IResearch>[] }) {
   const [activeLCM, setActiveLCM] = useState(0);
   const [refLCM, isLCMVisible] = useIntersectionObserver<HTMLDivElement>({ threshold: 0.2 });
   const [refResearch, isResearchVisible] = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 });
-  const researchList: any[] = research.length > 0 ? research : researchPapers;
+  const researchList: ResearchItem[] = research.length > 0 ? research : researchPapers;
 
   return (
     <>

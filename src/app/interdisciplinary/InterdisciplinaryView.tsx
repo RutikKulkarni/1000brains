@@ -1,22 +1,43 @@
 "use client";
 
-import type { ITalk } from "@/types";
-import { motion, AnimatePresence } from "framer-motion";
+import type { ITalk, Serialized } from "@/types";
+import { motion } from "framer-motion";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import {
   Music,
-  Lightbulb,
   Mic,
   Palette,
   Sparkles,
   Calendar,
   MapPin,
-  ExternalLink,
-  Play,
-  ArrowRight,
 } from "lucide-react";
 
-const talks = [
+/** A talk from the database (`_id`) or the built-in demo list (`id`). */
+type TalkItem = {
+  _id?: string;
+  id?: string;
+  title: string;
+  type: string;
+  event: string;
+  venue: string;
+  /** ISO date from the database, or display text like "March 2024" for demo talks. */
+  date: string;
+  description: string;
+  slidesUrl?: string;
+  videoUrl?: string;
+};
+
+/** Show database ISO dates as "Month YYYY", matching the demo talks. */
+function formatTalkDate(date: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}/.test(date)) return date;
+  return new Date(date).toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+const talks: TalkItem[] = [
   {
     id: "1",
     title: "Design Thinking for a Better Tomorrow",
@@ -90,12 +111,11 @@ const intersections = [
   },
 ];
 
-export default function InterdisciplinaryView({ talks: dbTalks }: { talks: ITalk[] }) {
-  const [refHero, isHeroVisible] = useIntersectionObserver<HTMLDivElement>({ threshold: 0.2 });
+export default function InterdisciplinaryView({ talks: dbTalks }: { talks: Serialized<ITalk>[] }) {
   const [refPercussion, isPercussionVisible] = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 });
   const [refIntersection, isIntersectionVisible] = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 });
   const [refTalks, isTalksVisible] = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 });
-  const talksList: any[] = dbTalks.length > 0 ? dbTalks : talks;
+  const talksList: TalkItem[] = dbTalks.length > 0 ? dbTalks : talks;
 
   return (
     <>
@@ -287,7 +307,7 @@ export default function InterdisciplinaryView({ talks: dbTalks }: { talks: ITalk
                   <div className="flex flex-wrap gap-4 text-xs text-muted font-body">
                     <span className="flex items-center gap-1.5">
                       <Calendar className="w-3.5 h-3.5" />
-                      {talk.date}
+                      {formatTalkDate(talk.date)}
                     </span>
                     <span className="flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5" />

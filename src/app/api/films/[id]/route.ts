@@ -17,7 +17,7 @@ export async function GET(
       return NextResponse.json({ error: "Film not found" }, { status: 404 });
     }
     return NextResponse.json(film);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch film" }, { status: 500 });
   }
 }
@@ -42,7 +42,7 @@ export async function PUT(
     }
     revalidateSite();
     return NextResponse.json(film);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to update film" }, { status: 500 });
   }
 }
@@ -66,7 +66,7 @@ export async function DELETE(
     }
     revalidateSite();
     return NextResponse.json({ message: "Film deleted" });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to delete film" }, { status: 500 });
   }
 }

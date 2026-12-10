@@ -30,7 +30,6 @@ export default function AdminTestimonialsPage() {
   });
 
   const fetchItems = () => {
-    setLoading(true);
     fetch("/api/testimonials")
       .then((r) => (r.ok ? r.json() : []))
       .then(setItems)

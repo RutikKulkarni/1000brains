@@ -1,4 +1,4 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import { Schema, model, models } from "mongoose";
 import type { IProject } from "@/types";
 
 const ProjectSchema = new Schema<IProject>(

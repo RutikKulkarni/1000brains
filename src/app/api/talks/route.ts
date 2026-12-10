@@ -9,7 +9,7 @@ export async function GET() {
     await connectDB();
     const talks = await Talk.find().sort({ date: -1 });
     return NextResponse.json(talks);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch talks" }, { status: 500 });
   }
 }
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     const talk = await Talk.create(body);
     revalidateSite();
     return NextResponse.json(talk, { status: 201 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to create talk" }, { status: 500 });
   }
 }

@@ -11,7 +11,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const talk = await Talk.findById(id);
     if (!talk) return NextResponse.json({ error: "Not found" }, { status: 404 });
     return NextResponse.json(talk);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch" }, { status: 500 });
   }
 }
@@ -27,7 +27,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     if (!talk) return NextResponse.json({ error: "Not found" }, { status: 404 });
     revalidateSite();
     return NextResponse.json(talk);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to update" }, { status: 500 });
   }
 }
@@ -42,7 +42,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
     if (!talk) return NextResponse.json({ error: "Not found" }, { status: 404 });
     revalidateSite();
     return NextResponse.json({ message: "Deleted" });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to delete" }, { status: 500 });
   }
 }

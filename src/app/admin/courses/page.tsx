@@ -31,7 +31,6 @@ export default function AdminCoursesPage() {
   });
 
   const fetchItems = () => {
-    setLoading(true);
     fetch("/api/courses")
       .then((r) => (r.ok ? r.json() : []))
       .then(setItems)

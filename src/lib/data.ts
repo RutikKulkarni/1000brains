@@ -32,6 +32,7 @@ import type {
   ITalk,
   ITestimonial,
   ITrait,
+  Serialized,
 } from "@/types";
 
 /**
@@ -57,44 +58,44 @@ async function query<T>(label: string, fallback: T, run: () => Promise<unknown>)
  * saved yet. Null only when the database is unreachable.
  */
 export const getSettings = cache(() =>
-  query<ISiteSettings | null>("settings", null, async () =>
+  query<Serialized<ISiteSettings> | null>("settings", null, async () =>
     (await SiteSettings.findOne().lean()) ?? DEFAULT_SETTINGS
   )
 );
 
-export const getNavigation = cache(async (): Promise<INavigationItem[]> => {
-  const items = await query<INavigationItem[]>("navigation", [], () =>
+export const getNavigation = cache(async (): Promise<Serialized<INavigationItem>[]> => {
+  const items = await query<Serialized<INavigationItem>[]>("navigation", [], () =>
     NavigationItem.find().sort({ order: 1 }).lean()
   );
   return items.filter((item) => item.active !== false);
 });
 
 export const getTraits = cache(() =>
-  query<ITrait[]>("traits", [], () => Trait.find().sort({ order: 1 }).lean())
+  query<Serialized<ITrait>[]>("traits", [], () => Trait.find().sort({ order: 1 }).lean())
 );
 
 export const getFilms = cache(() =>
-  query<IFilm[]>("films", [], () => Film.find().sort({ order: 1, createdAt: -1 }).lean())
+  query<Serialized<IFilm>[]>("films", [], () => Film.find().sort({ order: 1, createdAt: -1 }).lean())
 );
 
 export const getProjects = cache(() =>
-  query<IProject[]>("projects", [], () => Project.find().sort({ order: 1, createdAt: -1 }).lean())
+  query<Serialized<IProject>[]>("projects", [], () => Project.find().sort({ order: 1, createdAt: -1 }).lean())
 );
 
 export const getCourses = cache(() =>
-  query<ICourse[]>("courses", [], () => Course.find().sort({ order: 1, createdAt: -1 }).lean())
+  query<Serialized<ICourse>[]>("courses", [], () => Course.find().sort({ order: 1, createdAt: -1 }).lean())
 );
 
 export const getResearch = cache(() =>
-  query<IResearch[]>("research", [], () => Research.find().sort({ year: -1, createdAt: -1 }).lean())
+  query<Serialized<IResearch>[]>("research", [], () => Research.find().sort({ year: -1, createdAt: -1 }).lean())
 );
 
 export const getTestimonials = cache(() =>
-  query<ITestimonial[]>("testimonials", [], () => Testimonial.find().sort({ createdAt: -1 }).lean())
+  query<Serialized<ITestimonial>[]>("testimonials", [], () => Testimonial.find().sort({ createdAt: -1 }).lean())
 );
 
 export const getTalks = cache(() =>
-  query<ITalk[]>("talks", [], () => Talk.find().sort({ date: -1 }).lean())
+  query<Serialized<ITalk>[]>("talks", [], () => Talk.find().sort({ date: -1 }).lean())
 );
 
 export interface BlogPostSummary {

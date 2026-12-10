@@ -27,17 +27,16 @@ export default function AdminProjectsPage() {
     featured: false,
   });
 
-  useEffect(() => {
-    fetchItems();
-  }, []);
-
   const fetchItems = () => {
-    setLoading(true);
     fetch("/api/projects")
       .then((r) => (r.ok ? r.json() : []))
       .then(setItems)
       .finally(() => setLoading(false));
   };
+
+  useEffect(() => {
+    fetchItems();
+  }, []);
 
   const openAddModal = () => {
     setEditingItem(null);

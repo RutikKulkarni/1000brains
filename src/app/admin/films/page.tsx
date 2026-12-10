@@ -36,20 +36,19 @@ export default function AdminFilmsPage() {
     videoUrl: "",
   });
 
+  const fetchFilms = () => {
+    fetch("/api/films")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data) setFilms(data);
+      })
+      .catch((e) => console.error("Failed to fetch films", e))
+      .finally(() => setLoading(false));
+  };
+
   useEffect(() => {
     fetchFilms();
   }, []);
-
-  async function fetchFilms() {
-    try {
-      const res = await fetch("/api/films");
-      if (res.ok) setFilms(await res.json());
-    } catch (e) {
-      console.error("Failed to fetch films", e);
-    } finally {
-      setLoading(false);
-    }
-  }
 
   const openAddModal = () => {
     setEditingItem(null);

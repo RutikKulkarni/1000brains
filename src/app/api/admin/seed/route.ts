@@ -74,14 +74,14 @@ export async function GET() {
 
     await connectDB();
 
-    let navCount = await NavigationItem.countDocuments();
-    let traitsCount = await Trait.countDocuments();
-    let filmCount = await Film.countDocuments();
-    let projectCount = await Project.countDocuments();
-    let courseCount = await Course.countDocuments();
-    let researchCount = await Research.countDocuments();
-    let testimonialCount = await Testimonial.countDocuments();
-    let talkCount = await Talk.countDocuments();
+    const navCount = await NavigationItem.countDocuments();
+    const traitsCount = await Trait.countDocuments();
+    const filmCount = await Film.countDocuments();
+    const projectCount = await Project.countDocuments();
+    const courseCount = await Course.countDocuments();
+    const researchCount = await Research.countDocuments();
+    const testimonialCount = await Testimonial.countDocuments();
+    const talkCount = await Talk.countDocuments();
 
     let seededNav = false;
     let seededTraits = false;
@@ -146,7 +146,8 @@ export async function GET() {
         talks: { seeded: seededTalks, count: await Talk.countDocuments() },
       }
     });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Seeding failed";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

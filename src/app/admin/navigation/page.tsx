@@ -26,7 +26,6 @@ export default function AdminNavigationPage() {
   });
 
   const fetchItems = () => {
-    setLoading(true);
     fetch("/api/navigation")
       .then((r) => (r.ok ? r.json() : []))
       .then((data) => {
